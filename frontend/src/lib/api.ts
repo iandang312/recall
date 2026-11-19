@@ -1,14 +1,14 @@
-// Server-side client for the Recall backend (backend/).
-const API_URL = process.env.API_URL ?? "http://127.0.0.1:8000";
+// Client for the local API. URLs are relative: in production the core serves
+// the console and the API from the same origin; in development Vite proxies /api.
 
 export type Health = {
-  status: "ok";
-};
+  status: 'ok'
+}
 
-export async function getHealth(): Promise<Health> {
-  const res = await fetch(`${API_URL}/api/health`);
+export async function getHealth(signal?: AbortSignal): Promise<Health> {
+  const res = await fetch('/api/health', { signal })
   if (!res.ok) {
-    throw new Error(`GET /api/health failed: ${res.status}`);
+    throw new Error(`GET /api/health failed: ${res.status}`)
   }
-  return res.json();
+  return res.json()
 }

@@ -7,7 +7,7 @@ Context management for Claude Code sessions. When Claude Code compacts a convers
 | Path | What |
 |---|---|
 | `backend/` | Python 3.13 + FastAPI, managed with uv. See `backend/README.md`. |
-| `frontend/` | Next.js + TypeScript + Tailwind CSS, managed with npm. See `frontend/README.md`. |
+| `frontend/` | The console: Vite + React + TypeScript + Tailwind CSS, managed with npm. See `frontend/README.md`. |
 
 ## Prerequisites
 
@@ -22,10 +22,10 @@ cd backend
 uv sync
 uv run fastapi dev
 
-# frontend: http://localhost:3000
+# frontend: http://localhost:5173 (proxies /api to the backend)
 cd frontend
 npm install
 npm run dev
 ```
 
-The frontend's home page shows whether it can reach the backend's `/api/health` endpoint.
+The console's home page shows whether it can reach the backend's `/api/health` endpoint.

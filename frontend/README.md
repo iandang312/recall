@@ -1,14 +1,13 @@
 # frontend
 
-Next.js (App Router, TypeScript, Tailwind CSS) frontend for Recall.
+Recall's local console: setup, inspection and benchmark results. A client-side app built with Vite, React, TypeScript and Tailwind CSS.
 
 ```sh
 npm install
-npm run dev      # http://localhost:3000
-npm run build
-npm run lint
+npm run dev       # http://localhost:5173, proxies /api to the local API
+npm run build     # type-check, then build static files into dist/
+npm run lint      # Oxlint
+npm run preview   # serve the production build locally
 ```
 
-Copy `.env.example` to `.env.local` to point at a backend other than `http://127.0.0.1:8000`.
-
-This Next.js version differs from older releases (for example, Cache Components is on by default). Read `AGENTS.md` and the bundled docs in `node_modules/next/dist/docs/` before changing framework-level code.
+The console only calls relative `/api/...` URLs. In production, the Rust core embeds the built files from `dist/` and serves them and the API from the same origin. In development, Vite proxies `/api` to `http://127.0.0.1:8000`; copy `.env.example` to `.env.local` to change that.
