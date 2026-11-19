@@ -2,8 +2,6 @@
 
 Context management for Claude Code sessions. When Claude Code compacts a conversation, Recall archives the original messages so that information can leave active context without being permanently lost.
 
-`PROJECT-CONTEXT.md` describes the project's idea, intent and the platform facts learned from a first prototype. This repository is a fresh implementation; none of that prototype's code is carried over.
-
 ## Layout
 
 | Path | What |

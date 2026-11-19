@@ -1,5 +1,3 @@
-# Each app has its own .gitignore too (frontend/.gitignore).
-
 # Python
 .venv/
 __pycache__/
