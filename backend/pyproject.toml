@@ -1,24 +1,13 @@
 [project]
-name = "recall-api"
+name = "backend"
 version = "0.1.0"
 description = "Recall backend API"
 readme = "README.md"
-authors = [
-    { name = "iandang312", email = "iandang312@gmail.com" }
-]
 requires-python = ">=3.13"
 dependencies = [
-    "fastapi>=0.165.0",
+    "fastapi[standard]>=0.165.0",
     "pydantic-settings>=2.16.3",
-    "uvicorn[standard]>=0.54.0",
 ]
-
-[project.scripts]
-recall-api = "recall_api:main"
-
-[build-system]
-requires = ["uv_build>=0.12.15,<0.13.0"]
-build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
@@ -28,8 +17,12 @@ dev = [
     "ruff>=0.17.5",
 ]
 
+[tool.uv]
+package = false
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 
 [tool.ruff]
 line-length = 100
@@ -40,4 +33,4 @@ select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
 
 [tool.mypy]
 strict = true
-files = ["src", "tests"]
+files = ["app", "tests"]

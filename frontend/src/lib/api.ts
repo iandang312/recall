@@ -1,9 +1,8 @@
 // Server-side client for the Recall backend (backend/).
-const API_URL = process.env.RECALL_API_URL ?? "http://127.0.0.1:8000";
+const API_URL = process.env.API_URL ?? "http://127.0.0.1:8000";
 
 export type Health = {
   status: "ok";
-  version: string;
 };
 
 export async function getHealth(): Promise<Health> {

@@ -22,7 +22,7 @@ Context management for Claude Code sessions. When Claude Code compacts a convers
 # backend: http://127.0.0.1:8000 (API docs at /docs)
 cd backend
 uv sync
-uv run recall-api
+uv run fastapi dev
 
 # frontend: http://localhost:3000
 cd frontend

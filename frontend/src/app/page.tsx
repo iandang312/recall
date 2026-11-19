@@ -13,14 +13,14 @@ async function BackendStatus() {
   if (!health) {
     return (
       <p className="text-red-700 dark:text-red-400">
-        Backend unreachable. Start it with <code>uv run recall-api</code> in{" "}
+        Backend unreachable. Start it with <code>uv run fastapi dev</code> in{" "}
         <code>backend/</code>.
       </p>
     );
   }
   return (
     <p className="text-green-700 dark:text-green-400">
-      Backend {health.status} (v{health.version})
+      Backend {health.status}
     </p>
   );
 }
