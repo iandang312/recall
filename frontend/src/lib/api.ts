@@ -3,6 +3,8 @@
 
 export type Health = {
   status: 'ok'
+  version: string
+  protocol: number
 }
 
 export async function getHealth(signal?: AbortSignal): Promise<Health> {
