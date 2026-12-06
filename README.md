@@ -6,26 +6,25 @@ Context management for Claude Code sessions. When Claude Code compacts a convers
 
 | Path | What |
 |---|---|
-| `backend/` | Python 3.13 + FastAPI, managed with uv. See `backend/README.md`. |
+| `core/` | The core: Rust, managed with cargo. See `core/README.md`. |
 | `frontend/` | The console: Vite + React + TypeScript + Tailwind CSS, managed with npm. See `frontend/README.md`. |
 
 ## Prerequisites
 
-- Python 3.13 and [uv](https://docs.astral.sh/uv/)
+- [Rust](https://rustup.rs/) (stable). On Windows, also the Visual Studio C++ Build Tools.
 - Node.js 22+ and npm
 
 ## Getting started
 
 ```sh
-# backend: http://127.0.0.1:8000 (API docs at /docs)
-cd backend
-uv sync
-uv run fastapi dev
+# core: http://127.0.0.1:8000
+cd core
+cargo run
 
-# frontend: http://localhost:5173 (proxies /api to the backend)
+# frontend: http://localhost:5173 (proxies /api to the core)
 cd frontend
 npm install
 npm run dev
 ```
 
-The console's home page shows whether it can reach the backend's `/api/health` endpoint.
+The console's home page shows whether it can reach the core's `/api/health` endpoint.
