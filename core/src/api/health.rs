@@ -17,7 +17,8 @@ struct Health {
     protocol: u32,
 }
 
-pub(crate) fn router() -> Router {
+/// Generic over the app's state, since health needs none of it.
+pub(crate) fn router<S: Clone + Send + Sync + 'static>() -> Router<S> {
     Router::new().route("/health", get(get_health))
 }
 
