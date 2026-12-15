@@ -1,29 +1,22 @@
 use std::io;
-use std::net::{Ipv4Addr, SocketAddr};
+use std::process::ExitCode;
 
-/// The console's dev proxy expects this port (see `frontend/.env.example`).
-const DEFAULT_PORT: u16 = 8000;
+use recall::config::Config;
 
+/// Prints a readable error and exits with code 1 on failure. Returning the error from
+/// `main` instead would print its `Debug` form (e.g. `Os { code: 10048, .. }`).
 #[tokio::main]
-async fn main() -> io::Result<()> {
-    // Local-only (D6): listen on 127.0.0.1, never on 0.0.0.0, so nothing
-    // outside this machine can reach the core.
-    let addr = SocketAddr::from((Ipv4Addr::LOCALHOST, port_from_env()?));
-    let listener = tokio::net::TcpListener::bind(addr).await?;
-    println!("Recall core listening on http://{addr}");
-
-    axum::serve(listener, recall::app()).await
+async fn main() -> ExitCode {
+    match start().await {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(err) => {
+            eprintln!("Recall core failed to start: {err}");
+            ExitCode::FAILURE
+        }
+    }
 }
 
-/// Reads `PORT`, falling back to [`DEFAULT_PORT`] when it isn't set.
-fn port_from_env() -> io::Result<u16> {
-    match std::env::var("PORT") {
-        Ok(value) => value.parse().map_err(|_| {
-            io::Error::new(
-                io::ErrorKind::InvalidInput,
-                format!("PORT must be a number from 0 to 65535, got {value:?}"),
-            )
-        }),
-        Err(_) => Ok(DEFAULT_PORT),
-    }
+async fn start() -> io::Result<()> {
+    let config = Config::from_env()?;
+    recall::run(config).await
 }

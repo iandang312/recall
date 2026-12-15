@@ -5,7 +5,7 @@ use tower::ServiceExt;
 
 #[tokio::test]
 async fn health_reports_ok_version_and_protocol() {
-    let response = recall::app()
+    let response = recall::app(recall::AppState::new("test-token"))
         .oneshot(Request::get("/api/health").body(Body::empty()).unwrap())
         .await
         .unwrap();
